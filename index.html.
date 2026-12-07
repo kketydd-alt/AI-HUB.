@@ -4,497 +4,544 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080a13">
-<meta name="description" content="AI HUB — полезные инструменты искусственного интеллекта, генераторы идей, текстов и промптов в одном месте.">
-<title>AI HUB — Artificial Intelligence</title>
+<meta name="theme-color" content="#07110c">
+<title>AI HUB — Искусственный интеллект</title>
 
 <style>
-:root {
-  --bg:#080a13;
-  --panel:#111526;
-  --panel2:#171d31;
-  --text:#f4f5ff;
-  --muted:#929bb5;
-  --blue:#6485ff;
-  --purple:#a16bff;
-  --border:rgba(255,255,255,.09);
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Inter,system-ui,Arial,sans-serif;
- overflow-x:hidden;
+
+body {
+  min-height: 100vh;
+  background: #07110c;
+  color: #f1f5f2;
+  font-family: Arial, sans-serif;
 }
-button,input,textarea,select{font:inherit}
-button{cursor:pointer}
-a{color:inherit;text-decoration:none}
-.bg-glow{
- position:fixed;inset:0;pointer-events:none;z-index:-1;
- background:
- radial-gradient(ellipse at 15% 10%,rgba(80,90,255,.17),transparent 40%),
- radial-gradient(ellipse at 85% 45%,rgba(155,70,255,.12),transparent 38%);
+
+.app {
+  display: flex;
+  min-height: 100vh;
 }
-header{
- height:72px;padding:0 6%;display:flex;align-items:center;
- justify-content:space-between;border-bottom:1px solid var(--border);
- background:rgba(8,10,19,.85);backdrop-filter:blur(20px);
- position:sticky;top:0;z-index:10;
+
+.sidebar {
+  width: 250px;
+  padding: 25px 18px;
+  background: #0b1710;
+  border-right: 1px solid #1b3022;
 }
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
-.logo span{color:var(--blue)}
-nav{display:flex;gap:25px;color:var(--muted);font-size:14px}
-nav a:hover{color:white}
-.header-right{display:flex;align-items:center;gap:12px}
-.status{font-size:12px;color:#72e4ac}
-.menu-btn{
- display:none;background:var(--panel2);color:white;
- border:1px solid var(--border);padding:9px 13px;border-radius:10px;
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: #55e68a;
+  margin-bottom: 35px;
 }
-.hero{
- padding:78px 20px 45px;text-align:center;max-width:900px;margin:auto;
+
+.logo span {
+  color: white;
 }
-.tag{
- display:inline-block;border:1px solid rgba(110,140,255,.35);
- color:#aebeff;background:rgba(90,110,255,.1);
- padding:8px 15px;border-radius:30px;font-size:12px;
+
+.new-chat {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #28613b;
+  background: #102719;
+  color: #70ed9d;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
 }
-.hero h1{
- font-size:clamp(38px,8vw,70px);line-height:1.08;
- letter-spacing:-3px;margin:24px 0 15px;
+
+.side-title {
+  color: #718579;
+  font-size: 12px;
+  margin: 30px 0 12px;
+  text-transform: uppercase;
 }
-.gradient{
- background:linear-gradient(100deg,#7596ff,#bd79ff,#62d9ff);
- -webkit-background-clip:text;background-clip:text;color:transparent;
+
+.side-link {
+  padding: 12px;
+  color: #c0d0c4;
+  border-radius: 9px;
+  margin-bottom: 7px;
+  font-size: 14px;
 }
-.hero p{color:var(--muted);font-size:16px;line-height:1.7}
-.search-wrap{max-width:600px;margin:30px auto 0;position:relative}
-.search-wrap input{
- width:100%;padding:18px 20px 18px 50px;
- background:var(--panel);border:1px solid var(--border);
- border-radius:15px;color:white;outline:none;
+
+.side-link.active {
+  background: #142b1c;
+  color: #70ed9d;
 }
-.search-wrap input:focus{border-color:var(--blue)}
-.search-icon{position:absolute;left:18px;top:15px;font-size:21px}
-.stats{
- display:flex;justify-content:center;gap:40px;margin-top:30px;
- color:var(--muted);font-size:12px;
+
+.sidebar-bottom {
+  margin-top: 40px;
+  color: #718579;
+  font-size: 12px;
+  line-height: 1.8;
 }
-.stats b{display:block;color:white;font-size:19px;margin-bottom:4px}
-section{padding:35px 6%;max-width:1450px;margin:auto}
-.section-heading{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;margin-bottom:22px;
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
-.section-heading h2{font-size:24px;margin:0}
-.section-heading p{font-size:13px;color:var(--muted)}
-.daily{
- background:linear-gradient(115deg,#182448,#24183c);
- border:1px solid rgba(140,140,255,.2);
- border-radius:20px;padding:24px;display:flex;
- align-items:center;justify-content:space-between;gap:15px;
+
+.topbar {
+  height: 65px;
+  padding: 0 25px;
+  border-bottom: 1px solid #1b3022;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
-.daily h3{font-size:21px;margin:10px 0}
-.daily p{color:#bdc5df;font-size:13px;line-height:1.6}
-.daily-icon{font-size:48px}
-.primary{
- background:linear-gradient(100deg,#597dff,#9a62f5);
- color:white;border:0;border-radius:11px;
- padding:12px 19px;font-weight:700;
+
+.top-title {
+  font-weight: 700;
+  font-size: 16px;
 }
-.primary:hover{filter:brightness(1.12)}
-.categories{
- display:flex;gap:9px;overflow-x:auto;padding:5px 0 15px;
- scrollbar-width:none;
+
+.status {
+  color: #67e994;
+  font-size: 12px;
 }
-.categories::-webkit-scrollbar{display:none}
-.cat{
- flex-shrink:0;background:var(--panel);border:1px solid var(--border);
- color:var(--muted);border-radius:30px;padding:10px 16px;font-size:13px;
+
+.status::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  background: #55e68a;
+  border-radius: 50%;
+  margin-right: 7px;
 }
-.cat.active,.cat:hover{
- background:#26315a;color:white;border-color:#647fff;
+
+.chat {
+  flex: 1;
+  width: 100%;
+  max-width: 900px;
+  margin: auto;
+  padding: 25px 22px;
+  display: flex;
+  flex-direction: column;
 }
-.tools-grid{
- display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;
+
+.welcome {
+  text-align: center;
+  margin: auto 0 25px;
+  padding-top: 30px;
 }
-.tool-card{
- background:linear-gradient(145deg,#141a2d,#101422);
- border:1px solid var(--border);border-radius:17px;
- padding:20px;transition:.25s;position:relative;
+
+.ai-icon {
+  width: 65px;
+  height: 65px;
+  margin: 0 auto 20px;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #1a6337, #102719);
+  color: #80f5a8;
+  font-size: 30px;
+  box-shadow: 0 0 35px #1a633744;
 }
-.tool-card:hover{
- transform:translateY(-4px);border-color:rgba(110,140,255,.5);
+
+.welcome h1 {
+  font-size: clamp(26px, 5vw, 39px);
+  margin-bottom: 12px;
 }
-.tool-icon{
- width:47px;height:47px;border-radius:13px;
- display:grid;place-items:center;font-size:24px;
- background:linear-gradient(135deg,#293c70,#4b286c);
+
+.welcome h1 span {
+  color: #65e991;
 }
-.tool-card h3{font-size:17px;margin:16px 0 7px}
-.tool-card p{font-size:13px;color:var(--muted);line-height:1.5;min-height:39px}
-.tool-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:17px}
-.tool-type{font-size:11px;color:#9daeff}
-.open-tool{
- border:1px solid var(--border);background:#222b45;color:white;
- border-radius:9px;padding:9px 13px;font-size:12px;
+
+.welcome p {
+  color: #91a397;
+  line-height: 1.6;
+  font-size: 14px;
 }
-.favorite{
- position:absolute;right:15px;top:15px;
- background:transparent;border:0;color:#8992ac;font-size:20px;
+
+.suggestions {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin: 20px 0 25px;
 }
-.favorite.active{color:#ff6d9e}
-.empty{color:var(--muted);text-align:center;padding:40px;display:none}
-.modal{
- display:none;position:fixed;inset:0;z-index:30;
- background:rgba(0,0,0,.8);backdrop-filter:blur(8px);
- padding:18px;align-items:center;justify-content:center;
+
+.suggestion {
+  text-align: left;
+  padding: 15px;
+  border: 1px solid #243c2b;
+  background: #0d1b12;
+  color: #dce8df;
+  border-radius: 12px;
+  cursor: pointer;
+  font-size: 13px;
 }
-.modal.show{display:flex}
-.modal-box{
- width:100%;max-width:580px;max-height:90vh;overflow:auto;
- background:#12182a;border:1px solid var(--border);
- border-radius:20px;padding:23px;
+
+.suggestion:hover {
+  border-color: #55e68a;
 }
-.modal-top{display:flex;justify-content:space-between;gap:15px}
-.modal-top h2{margin:0;font-size:22px}
-.close{
- background:#252c41;border:0;color:white;
- width:35px;height:35px;border-radius:10px;
+
+.messages {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-bottom: 20px;
 }
-.modal-desc{color:var(--muted);font-size:13px;line-height:1.6}
-.field-label{display:block;font-size:13px;margin:20px 0 9px}
-textarea,.field-input,.field-select{
- width:100%;background:#090e1c;color:white;
- border:1px solid var(--border);border-radius:12px;
- padding:14px;outline:none;resize:vertical;
+
+.message {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
 }
-textarea{min-height:110px}
-textarea:focus,.field-input:focus{border-color:var(--blue)}
-.generate{width:100%;margin-top:14px}
-.result{
- display:none;margin-top:18px;padding:16px;
- background:#0b1020;border:1px solid var(--border);
- border-radius:12px;line-height:1.7;font-size:14px;
- white-space:pre-wrap;overflow-wrap:anywhere;
+
+.message.user {
+  justify-content: flex-end;
 }
-.result-actions{display:flex;gap:10px;margin-top:10px}
-.result-actions button{flex:1}
-footer{
- border-top:1px solid var(--border);padding:35px 6%;
- text-align:center;color:var(--muted);font-size:12px;
- line-height:1.8;margin-top:45px;
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  min-width: 34px;
+  border-radius: 11px;
+  background: #17472a;
+  color: #83f3a8;
+  display: grid;
+  place-items: center;
+  font-weight: bold;
 }
-footer b{color:white;font-size:18px}
-.toast{
- position:fixed;bottom:25px;left:50%;transform:translateX(-50%);
- background:#25334c;border:1px solid var(--border);
- color:white;padding:12px 20px;border-radius:12px;
- display:none;z-index:50;font-size:13px;
+
+.user .avatar {
+  order: 2;
+  background: #243b2c;
+  color: white;
 }
-.mobile-nav{display:none}
-@media(max-width:800px){
- .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- header{padding:0 5%;height:64px}
- nav{display:none}
- .menu-btn{display:block}
- .mobile-nav{
-  position:absolute;top:64px;left:0;width:100%;
-  background:#101526;border-bottom:1px solid var(--border);
-  padding:20px;flex-direction:column;gap:20px;
- }
- .mobile-nav.show{display:flex}
- .hero{padding-top:60px}
- section{padding:28px 5%}
+
+.bubble {
+  max-width: 80%;
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: #112219;
+  border: 1px solid #203a29;
+  line-height: 1.65;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
-@media(max-width:430px){
- .tools-grid{grid-template-columns:1fr}
- .tool-card{padding:18px}
- .hero h1{letter-spacing:-2px}
- .stats{gap:22px}
- .daily{padding:18px}
- .daily-icon{font-size:36px}
+
+.user .bubble {
+  background: #17472a;
+  border-color: #28613b;
+}
+
+.typing {
+  color: #83d99d;
+  font-size: 13px;
+  padding: 8px 0;
+}
+
+.input-area {
+  padding: 15px 20px 22px;
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.input-box {
+  display: flex;
+  gap: 10px;
+  padding: 9px;
+  background: #101e15;
+  border: 1px solid #31523a;
+  border-radius: 16px;
+  box-shadow: 0 0 30px #0005;
+}
+
+.input-box:focus-within {
+  border-color: #55e68a;
+}
+
+#prompt {
+  flex: 1;
+  min-width: 0;
+  resize: none;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: white;
+  padding: 12px;
+  font: inherit;
+  font-size: 14px;
+  max-height: 130px;
+}
+
+#prompt::placeholder {
+  color: #75877a;
+}
+
+#send {
+  width: 45px;
+  height: 45px;
+  border: none;
+  border-radius: 12px;
+  background: #55df83;
+  color: #07110c;
+  font-size: 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+#send:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.disclaimer {
+  text-align: center;
+  font-size: 11px;
+  color: #687a6d;
+  margin-top: 12px;
+}
+
+@media(max-width: 650px) {
+  .sidebar {
+    display: none;
+  }
+
+  .topbar {
+    padding: 0 16px;
+  }
+
+  .chat {
+    padding: 15px;
+  }
+
+  .suggestions {
+    grid-template-columns: 1fr;
+  }
+
+  .bubble {
+    max-width: 88%;
+  }
+
+  .input-area {
+    padding: 10px 12px 17px;
+  }
 }
 </style>
 </head>
 
 <body>
-<div class="bg-glow"></div>
 
-<header>
- <a class="logo" href="#">AI <span>HUB.</span></a>
- <nav>
-  <a href="#tools">Инструменты</a>
-  <a href="#daily">Инструмент дня</a>
-  <a href="#about">О проекте</a>
- </nav>
- <div class="header-right">
-  <span class="status">● ONLINE</span>
-  <button class="menu-btn" id="menuBtn">☰</button>
- </div>
- <div class="mobile-nav" id="mobileNav">
-  <a href="#tools">Инструменты</a>
-  <a href="#daily">Инструмент дня</a>
-  <a href="#about">О проекте</a>
- </div>
-</header>
+<div class="app">
 
-<main>
- <div class="hero">
-  <span class="tag">✦ YOUR PERSONAL AI PLATFORM</span>
-  <h1>Открой возможности<br><span class="gradient">искусственного интеллекта</span></h1>
-  <p>Полезные инструменты, генераторы и помощники в одном месте. Создавай, учись и воплощай идеи.</p>
-  <div class="search-wrap">
-   <span class="search-icon">⌕</span>
-   <input id="search" type="search" placeholder="Найти инструмент...">
-  </div>
-  <div class="stats">
-   <div><b id="toolCount">8</b>ИНСТРУМЕНТОВ</div>
-   <div><b>8</b>КАТЕГОРИЙ</div>
-   <div><b>FREE</b>ДОСТУП</div>
-  </div>
- </div>
+  <aside class="sidebar">
+    <div class="logo">AI <span>HUB</span></div>
 
- <section id="daily">
-  <div class="section-heading">
-   <div><h2>✦ Инструмент дня</h2><p>Полезная возможность каждый день</p></div>
-  </div>
-  <div class="daily">
-   <div>
-    <span class="tag">TODAY'S PICK</span>
-    <h3>Prompt Builder</h3>
-    <p>Создавай подробные запросы для искусственного интеллекта.</p>
-    <button class="primary" onclick="openTool('prompt')">Попробовать →</button>
-   </div>
-   <div class="daily-icon">🧠</div>
-  </div>
- </section>
+    <button class="new-chat" onclick="newChat()">
+      + Новый чат
+    </button>
 
- <section id="tools">
-  <div class="section-heading">
-   <div><h2>Все инструменты</h2><p>Выбери подходящий инструмент</p></div>
-   <span class="tag">VERSION 1.0</span>
-  </div>
+    <div class="side-title">Рабочее пространство</div>
+    <div class="side-link active">✦ ИИ-помощник</div>
+    <div class="side-link">◈ Инструменты</div>
+    <div class="side-link">▣ История</div>
 
-  <div class="categories" id="categories">
-   <button class="cat active" data-category="all">Все</button>
-   <button class="cat" data-category="text">✍️ Тексты</button>
-   <button class="cat" data-category="image">🎨 Дизайн</button>
-   <button class="cat" data-category="code">💻 Код</button>
-   <button class="cat" data-category="social">📱 Соцсети</button>
-   <button class="cat" data-category="study">📚 Учёба</button>
-   <button class="cat" data-category="business">💼 Бизнес</button>
-   <button class="cat" data-category="translate">🌍 Языки</button>
-   <button class="cat" data-category="prompt">🧠 Промпты</button>
-   <button class="cat" data-category="favorites">❤️ Избранное</button>
-  </div>
+    <div class="sidebar-bottom">
+      AI HUB 3.0<br>
+      Платформа искусственного интеллекта
+    </div>
+  </aside>
 
-  <div class="tools-grid" id="toolsGrid"></div>
-  <div class="empty" id="empty">Ничего не найдено. Попробуй другой запрос.</div>
- </section>
+  <main class="main">
 
- <section id="about">
-  <div class="section-heading"><h2>О проекте AI HUB</h2></div>
-  <div class="tool-card">
-   <div class="tool-icon">🚀</div>
-   <h3>Будущее начинается здесь</h3>
-   <p>AI HUB — независимый проект, объединяющий полезные инструменты для творчества, обучения, разработки и повседневных задач.</p>
-   <p>Наша цель — сделать технологии искусственного интеллекта доступнее и понятнее.</p>
-   <span class="tool-type">AI HUB · 2026</span>
-  </div>
- </section>
-</main>
+    <header class="topbar">
+      <div class="top-title">AI HUB / Чат</div>
+      <div class="status">Сервер подключён</div>
+    </header>
 
-<footer>
- <b>AI <span class="gradient">HUB.</span></b>
- <p>Твой центр полезных AI-инструментов.</p>
- <p>© 2026 AI HUB. Независимый проект.</p>
- <p>Некоторые функции работают локально в браузере и не используют внешние ИИ-модели.</p>
-</footer>
+    <section class="chat">
 
-<div class="modal" id="modal">
- <div class="modal-box">
-  <div class="modal-top">
-   <h2 id="modalTitle">Инструмент</h2>
-   <button class="close" onclick="closeModal()">✕</button>
-  </div>
-  <p class="modal-desc" id="modalDesc"></p>
-  <label class="field-label" for="userInput" id="inputLabel">Твой запрос</label>
-  <textarea id="userInput" placeholder="Напиши, что тебе нужно..."></textarea>
-  <div id="extraFields"></div>
-  <button class="primary generate" id="generateBtn">Создать результат →</button>
-  <div class="result" id="result"></div>
-  <div class="result-actions" id="resultActions" style="display:none">
-   <button class="open-tool" onclick="copyResult()">📋 Копировать</button>
-   <button class="open-tool" onclick="regenerate()">↻ Повторить</button>
-  </div>
- </div>
+      <div class="welcome" id="welcome">
+        <div class="ai-icon">✦</div>
+        <h1>Добро пожаловать в <span>AI HUB</span></h1>
+        <p>
+          Твой интеллектуальный помощник.<br>
+          Задавай вопросы, создавай идеи и изучай новое.
+        </p>
+      </div>
+
+      <div class="suggestions" id="suggestions">
+        <button class="suggestion"
+          onclick="useSuggestion('Объясни, как работает искусственный интеллект')">
+          ✦ Объясни сложную тему
+        </button>
+
+        <button class="suggestion"
+          onclick="useSuggestion('Придумай идею для нового сайта')">
+          ◈ Придумай идею проекта
+        </button>
+
+        <button class="suggestion"
+          onclick="useSuggestion('Помоги написать программу на JavaScript')">
+          </> Помоги с программированием
+        </button>
+
+        <button class="suggestion"
+          onclick="useSuggestion('Напиши интересный текст на любую тему')">
+          ✎ Создай текст
+        </button>
+      </div>
+
+      <div class="messages" id="messages"></div>
+
+    </section>
+
+    <div class="input-area">
+      <form class="input-box" id="chatForm">
+        <textarea
+          id="prompt"
+          placeholder="Напиши сообщение AI HUB..."
+          rows="1"
+          required
+        ></textarea>
+
+        <button id="send" type="submit">➤</button>
+      </form>
+
+      <div class="disclaimer">
+        AI HUB может иногда ошибаться. Проверяй важную информацию.
+      </div>
+    </div>
+
+  </main>
 </div>
 
-<div class="toast" id="toast"></div>
-
 <script>
-const tools = [
- {id:"writer",name:"AI Writer",icon:"✍️",category:"text",type:"Генератор",desc:"Создавай идеи, планы и тексты.",placeholder:"О чём должен быть текст?"},
- {id:"image",name:"AI Image Prompt",icon:"🎨",category:"image",type:"Дизайн",desc:"Создавай подробные описания для генерации изображений.",placeholder:"Опиши желаемое изображение..."},
- {id:"code",name:"AI Code Helper",icon:"💻",category:"code",type:"Разработка",desc:"Помощник по планированию и объяснению кода.",placeholder:"Что хочешь создать или понять?"},
- {id:"social",name:"AI Social",icon:"📱",category:"social",type:"Контент",desc:"Идеи роликов, заголовки и публикации.",placeholder:"Для какой темы нужен контент?"},
- {id:"study",name:"AI Study",icon:"📚",category:"study",type:"Обучение",desc:"Объясняй сложные темы простыми словами.",placeholder:"Какую тему нужно объяснить?"},
- {id:"business",name:"AI Business",icon:"💼",category:"business",type:"Бизнес",desc:"Идеи проектов и структура бизнес-планов.",placeholder:"Какой проект хочешь развить?"},
- {id:"translate",name:"AI Translate",icon:"🌍",category:"translate",type:"Языки",desc:"Подготовь перевод и список полезных фраз.",placeholder:"Вставь текст для перевода."},
- {id:"prompt",name:"Prompt Builder",icon:"🧠",category:"prompt",type:"Промпты",desc:"Конструктор подробных запросов для ИИ.",placeholder:"Какой результат хочешь получить?"}
-];
+const AI_API = "https://ai-hub-server.kketydd.workers.dev/";
 
-let activeCategory="all";
-let activeTool=null;
-let lastResult="";
-let favorites=JSON.parse(localStorage.getItem("aiHubFavorites")||"[]");
+const form = document.getElementById("chatForm");
+const promptInput = document.getElementById("prompt");
+const messages = document.getElementById("messages");
+const sendButton = document.getElementById("send");
 
-const grid=document.getElementById("toolsGrid");
-const search=document.getElementById("search");
+let loading = false;
 
-function renderTools(){
- const q=search.value.toLowerCase().trim();
- const filtered=tools.filter(t=>{
-  const matchCategory=activeCategory==="all" ||
-   (activeCategory==="favorites"?favorites.includes(t.id):t.category===activeCategory);
-  return matchCategory && (t.name+" "+t.desc).toLowerCase().includes(q);
- });
- grid.innerHTML="";
- filtered.forEach(t=>{
-  const card=document.createElement("article");
-  card.className="tool-card";
-  const favorite=document.createElement("button");
-  favorite.className="favorite "+(favorites.includes(t.id)?"active":"");
-  favorite.textContent=favorites.includes(t.id)?"♥":"♡";
-  favorite.setAttribute("aria-label","Добавить в избранное");
-  favorite.onclick=()=>toggleFavorite(t.id);
-  const icon=document.createElement("div");
-  icon.className="tool-icon";
-  icon.textContent=t.icon;
-  const title=document.createElement("h3");
-  title.textContent=t.name;
-  const desc=document.createElement("p");
-  desc.textContent=t.desc;
-  const bottom=document.createElement("div");
-  bottom.className="tool-bottom";
-  const type=document.createElement("span");
-  type.className="tool-type";
-  type.textContent=t.type;
-  const open=document.createElement("button");
-  open.className="open-tool";
-  open.textContent="Открыть →";
-  open.onclick=()=>openTool(t.id);
-  bottom.append(type,open);
-  card.append(favorite,icon,title,desc,bottom);
-  grid.appendChild(card);
- });
- document.getElementById("empty").style.display=filtered.length?"none":"block";
-}
-function toggleFavorite(id){
- favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];
- localStorage.setItem("aiHubFavorites",JSON.stringify(favorites));
- renderTools();
- showToast("Избранное обновлено");
-}
-document.getElementById("categories").addEventListener("click",e=>{
- const btn=e.target.closest(".cat");
- if(!btn)return;
- activeCategory=btn.dataset.category;
- document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));
- btn.classList.add("active");
- renderTools();
-});
-search.addEventListener("input",renderTools);
+function addMessage(text, type) {
+  const row = document.createElement("div");
+  row.className = "message " + type;
 
-function openTool(id){
- activeTool=tools.find(t=>t.id===id);
- if(!activeTool)return;
- document.getElementById("modalTitle").textContent=activeTool.icon+" "+activeTool.name;
- document.getElementById("modalDesc").textContent=activeTool.desc+" Результат формируется локально в браузере.";
- document.getElementById("userInput").placeholder=activeTool.placeholder;
- document.getElementById("userInput").value="";
- document.getElementById("result").style.display="none";
- document.getElementById("resultActions").style.display="none";
- document.getElementById("modal").classList.add("show");
+  const avatar = document.createElement("div");
+  avatar.className = "avatar";
+  avatar.textContent = type === "user" ? "Я" : "AI";
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.textContent = text;
+
+  row.appendChild(avatar);
+  row.appendChild(bubble);
+  messages.appendChild(row);
+
+  row.scrollIntoView({
+    behavior: "smooth",
+    block: "end"
+  });
+
+  return bubble;
 }
-function closeModal(){
- document.getElementById("modal").classList.remove("show");
+
+async function askAI(message) {
+  const response = await fetch(AI_API, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      message: message
+    })
+  });
+
+  const data = await response.json();
+
+  if (!response.ok) {
+    throw new Error(data.error || "Ошибка сервера");
+  }
+
+  return data.reply;
 }
-document.getElementById("modal").addEventListener("click",e=>{
- if(e.target.id==="modal")closeModal();
-});
-document.addEventListener("keydown",e=>{
- if(e.key==="Escape")closeModal();
+
+async function sendMessage(message) {
+  if (loading || !message.trim()) return;
+
+  loading = true;
+  sendButton.disabled = true;
+
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("suggestions").style.display = "none";
+
+  addMessage(message, "user");
+
+  const answer = addMessage("Думаю над ответом...", "ai");
+
+  try {
+    const reply = await askAI(message);
+    answer.textContent = reply || "Нейросеть не вернула ответ.";
+  } catch (error) {
+    answer.textContent =
+      "Не удалось получить ответ: " + error.message +
+      "\n\nПопробуй ещё раз немного позже.";
+  } finally {
+    loading = false;
+    sendButton.disabled = false;
+    promptInput.focus();
+  }
+}
+
+form.addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  const message = promptInput.value.trim();
+
+  if (!message) return;
+
+  promptInput.value = "";
+  promptInput.style.height = "auto";
+
+  sendMessage(message);
 });
 
-function createResult(id,text){
- const t=text.trim();
- if(!t)return "Сначала напиши свой запрос.";
- switch(id){
- case "writer":
- return `ТЕМА: ${t}\n\nВАРИАНТ 1 — КРАТКИЙ\nПодготовь понятный материал на тему «${t}». Начни с интересного вступления, раскрой главную мысль и закончи полезным выводом.\n\nВАРИАНТ 2 — ПОДРОБНЫЙ ПЛАН\n1. Вступление и актуальность темы.\n2. Основные идеи и объяснения.\n3. Примеры из жизни.\n4. Практические рекомендации.\n5. Итог и заключение.\n\nСОВЕТ\nУкажи аудиторию, стиль и желаемую длину текста, чтобы получить более точный результат от ИИ.`;
- case "image":
- return `PROMPT ДЛЯ ГЕНЕРАЦИИ ИЗОБРАЖЕНИЯ\n\n${t}, highly detailed, professional digital art, cinematic composition, realistic lighting, rich textures, beautiful color grading, sharp focus, high quality, 4K.\n\nРЕКОМЕНДУЕМЫЕ НАСТРОЙКИ\n• Стиль: уточни желаемый стиль.\n• Освещение: cinematic lighting.\n• Детализация: high detail.\n• Композиция: balanced composition.\n\nЭто текстовый запрос, а не готовое изображение.`;
- case "code":
- return `ПЛАН РАЗРАБОТКИ\n\nЗАДАЧА: ${t}\n\n1. Опиши желаемый результат.\n2. Выбери подходящий язык программирования.\n3. Раздели задачу на небольшие функции.\n4. Создай первую рабочую версию.\n5. Проверь её на разных входных данных.\n6. Исправь ошибки и улучши интерфейс.\n\nЗАПРОС ДЛЯ ИИ:\n«Объясни, как реализовать ${t}. Покажи безопасный пример кода, поясни каждую важную часть и предложи тесты».\n\nПримечание: код здесь не выполняется и не проверяется автоматически.`;
- case "social":
- return `КОНТЕНТ-ПЛАН\n\nТЕМА: ${t}\n\nИДЕЯ 1 — ЗАИНТРИГОВАТЬ\nНачни с неожиданного вопроса или интересного факта.\n\nИДЕЯ 2 — ПОКАЗАТЬ\nПродемонстрируй полезный результат или процесс.\n\nИДЕЯ 3 — ОБЪЯСНИТЬ\nРасскажи три интересных факта по теме.\n\nИДЕЯ 4 — ВОВЛЕЧЬ\nПредложи зрителям поделиться своим мнением.\n\nЗАГОЛОВОК:\n«Ты точно захочешь это попробовать!»\n\nПризыв: «Попробуй сам и поделись результатом».`;
- case "study":
- return `ПЛАН ИЗУЧЕНИЯ\n\nТЕМА: ${t}\n\n1. Начни с определения главного понятия.\n2. Раздели тему на 3–5 небольших частей.\n3. Разбери простые примеры.\n4. Составь краткий конспект.\n5. Проверь понимание самостоятельными вопросами.\n\nЗАПРОС ДЛЯ ИИ:\n«Объясни тему ${t} простыми словами, приведи примеры, выдели главные термины и задай мне пять вопросов для проверки знаний».\n\nЭто план изучения, а не готовое экспертное объяснение.`;
- case "business":
- return `КАРТА ПРОЕКТА\n\nИДЕЯ: ${t}\n\n1. ПРОБЛЕМА — какую задачу решает проект?\n2. АУДИТОРИЯ — кому он нужен?\n3. РЕШЕНИЕ — что будет предлагать продукт?\n4. КОНКУРЕНТЫ — чем можно отличаться?\n5. ПРОДВИЖЕНИЕ — как найти первых пользователей?\n6. МОНЕТИЗАЦИЯ — за что люди могут платить?\n7. ТЕСТИРОВАНИЕ — как проверить интерес без больших затрат?\n\nНачни с простого прототипа и проверь реальный интерес аудитории. Доход не гарантирован.`;
- case "translate":
- return `ТЕКСТ ДЛЯ ПЕРЕВОДА\n\n${t}\n\nДля настоящего перевода выбери языки и используй переводчик с поддержкой нужной языковой пары. Этот инструмент пока только подготавливает исходный текст и не выполняет автоматический перевод.`;
- case "prompt":
- return `ГОТОВЫЙ ПРОМПТ\n\nТы — профессиональный помощник по следующей задаче: ${t}.\n\nТВОЯ РОЛЬ:\nВыступай как компетентный специалист и объясняй свои решения понятным языком.\n\nЗАДАЧА:\nДай структурированный и практически полезный ответ по указанной теме.\n\nТРЕБОВАНИЯ:\n• Уточняй важные ограничения.\n• Используй конкретные примеры.\n• Разделяй сложные задачи на шаги.\n• Не выдумывай факты.\n• Отмечай, если информации недостаточно.\n\nФОРМАТ:\nЗаголовок, краткое введение, пошаговое решение и итог.`;
- default:return "Инструмент не найден.";
- }
+function useSuggestion(text) {
+  promptInput.value = text;
+  sendMessage(text);
 }
-document.getElementById("generateBtn").addEventListener("click",()=>{
- if(!activeTool)return;
- const text=document.getElementById("userInput").value;
- if(!text.trim()){showToast("Введи свой запрос");return}
- lastResult=createResult(activeTool.id,text);
- const result=document.getElementById("result");
- result.textContent=lastResult;
- result.style.display="block";
- document.getElementById("resultActions").style.display="flex";
+
+function newChat() {
+  if (loading) return;
+
+  messages.innerHTML = "";
+
+  document.getElementById("welcome").style.display = "block";
+  document.getElementById("suggestions").style.display = "grid";
+
+  promptInput.value = "";
+  promptInput.focus();
+}
+
+promptInput.addEventListener("input", function() {
+  this.style.height = "auto";
+  this.style.height = Math.min(this.scrollHeight, 130) + "px";
 });
-function copyResult(){
- if(!lastResult)return;
- if(navigator.clipboard && window.isSecureContext){
-  navigator.clipboard.writeText(lastResult)
-   .then(()=>showToast("Скопировано!"))
-   .catch(()=>fallbackCopy());
- }else fallbackCopy();
-}
-function fallbackCopy(){
- const area=document.createElement("textarea");
- area.value=lastResult;
- document.body.appendChild(area);
- area.select();
- try{document.execCommand("copy");showToast("Скопировано!")}
- catch(e){showToast("Не удалось скопировать")}
- area.remove();
-}
-function regenerate(){
- document.getElementById("generateBtn").click();
-}
-function showToast(message){
- const toast=document.getElementById("toast");
- toast.textContent=message;
- toast.style.display="block";
- clearTimeout(window.toastTimer);
- window.toastTimer=setTimeout(()=>toast.style.display="none",2200);
-}
-document.getElementById("menuBtn").addEventListener("click",()=>{
- document.getElementById("mobileNav").classList.toggle("show");
+
+promptInput.addEventListener("keydown", function(event) {
+  if (event.key === "Enter" && !event.shiftKey) {
+    event.preventDefault();
+    form.requestSubmit();
+  }
 });
-document.querySelectorAll("#mobileNav a").forEach(a=>{
- a.addEventListener("click",()=>document.getElementById("mobileNav").classList.remove("show"));
-});
-renderTools();
 </script>
+
 </body>
 </html>
